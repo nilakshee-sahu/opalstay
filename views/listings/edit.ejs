@@ -1,0 +1,124 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row mt-3">
+  <div class="col-8 offset-2">
+    <h3>Edit Your Listing</h3>
+    <form
+      method="post"
+      action="/listings/<%=listing._id%>?_method=PUT"
+      novalidate
+      class="needs-validation"
+      enctype="multipart/form-data"
+    >
+      <div class="mb-2">
+        <label for="title" class="form-label">Title</label>
+        <input
+          name="listing[title]"
+          value="<%=listing.title%>"
+          type="text"
+          class="form-control"
+          required
+        />
+        <div class="valid-feedback">Nice! That title’s on point ✨</div>
+        <div class="invalid-feedback">
+          Hmm… that title doesn’t vibe. Try again 💀
+        </div>
+      </div>
+
+      <div class="mb-2">
+        <label for="description" class="form-label">Description</label>
+        <textarea
+          name="listing[description]"
+          type="text"
+          class="form-control"
+          required
+        ><%=listing.description%></textarea>
+
+        <div class="valid-feedback">Solid description — you nailed it 🎬</div>
+        <div class="invalid-feedback">
+          Oops, still blank. Drop a quick line ☕
+        </div>
+      </div>
+      <div class="mb-2">
+        Original Listing Image <br />
+        <img src="<%= originaImglUrl %>" style="width:250px; height:auto;"/>
+      </div>
+
+      <div class="mb-2">
+        <label for="image" class="form-label">Upload New Image</label>
+        <input name="listing[image]" type="file" class="form-control" />
+      </div>
+
+      <div class="row">
+        <div class="mb-2 col-md-4">
+          <label for="price" class="form-label">Price</label>
+          <input
+            name="listing[price]"
+            value="<%=listing.price%>"
+            type="number"
+            class="form-control"
+            required
+          />
+          <div class="valid-feedback">Looks like a fair deal 💸</div>
+          <div class="invalid-feedback">
+            That price feels off… double-check 👀
+          </div>
+        </div>
+
+        <div class="mb-2 col-md-8">
+          <label for="country" class="form-label">Country</label>
+          <input
+            name="listing[country]"
+            value="<%=listing.country%>"
+            type="text"
+            class="form-control"
+            required
+          />
+          <div class="valid-feedback">Country recognized — all good 🌍</div>
+          <div class="invalid-feedback">Wait… where even is this? 🤔</div>
+        </div>
+      </div>
+
+      <div class="mb-2">
+        <label for="location" class="form-label">Location</label>
+        <input
+          name="listing[location]"
+          value="<%=listing.location%>"
+          type="text"
+          class="form-control"
+          required
+        />
+        <div class="valid-feedback">Location pinned perfectly 📍</div>
+        <div class="invalid-feedback">
+          Can’t find this spot — update needed 👻
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="category" class="form-label">Category</label>
+
+        <select
+          name="listing[category]"
+          id="category"
+          class="form-select"
+          required
+        >
+          <option value="Trending">Trending</option>
+          <option value="Rooms">Rooms</option>
+          <option value="Iconic Cities">Iconic Cities</option>
+          <option value="Mountains">Mountains</option>
+          <option value="Beaches">Beaches</option>
+          <option value="Castles">Castles</option>
+          <option value="Amazing Pools">Amazing Pools</option>
+          <option value="Camping">Camping</option>
+          <option value="Farms">Farms</option>
+          <option value="Arctic">Arctic</option>
+          <option value="Games">Games</option>
+          <option value="Boats">Boats</option>
+        </select>
+      </div>
+
+      <button class="btn btn-dark edit-btn mt-3 mb-4">Edit</button>
+    </form>
+  </div>
+</div>
