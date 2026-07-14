@@ -62,12 +62,6 @@ The project follows the MVC (Model-View-Controller) architecture for maintainabi
 * Only listing owners can edit/delete their listings
 * Only review authors can delete their reviews
 
-### 🗺️ Location Features
-
-* Property Location Storage
-* Interactive Map Integration
-* Geocoding Support
-
 ### 📋 Data Validation
 
 * Server-side validation using Joi
@@ -127,51 +121,11 @@ The project follows the MVC (Model-View-Controller) architecture for maintainabi
 * Multer
 * Multer Storage Cloudinary
 
-### Maps & Geocoding
-
-* Mapbox
-
 ### Development Tools
 
 * Git
 * GitHub
 * VS Code
-
----
-
-## 📂 Project Structure
-
-```bash
-OpalStay/
-│
-├── models/
-│   ├── listing.js
-│   ├── review.js
-│   └── user.js
-│
-├── routes/
-│   ├── listing.js
-│   ├── review.js
-│   └── user.js
-│
-├── views/
-│   ├── listings/
-│   ├── users/
-│   ├── layouts/
-│   └── includes/
-│
-├── public/
-│   ├── css/
-│   ├── js/
-│   └── images/
-│
-├── middleware.js
-├── utils/
-├── cloudConfig.js
-├── schema.js
-├── app.js
-└── package.json
-```
 
 ---
 
@@ -218,7 +172,7 @@ OpalStay/
 ### Clone Repository
 
 ```bash
-git clone https://github.com/yourusername/OpalStay.git
+git clone https://github.com/nilakshee-sahu/OpalStay.git
 ```
 
 ```bash
@@ -245,8 +199,6 @@ CLOUD_NAME=your_cloudinary_cloud_name
 CLOUD_API_KEY=your_cloudinary_api_key
 
 CLOUD_API_SECRET=your_cloudinary_api_secret
-
-MAP_TOKEN=your_mapbox_token
 ```
 
 ### Run Application
@@ -296,28 +248,6 @@ Through this project I gained practical experience with:
 * Middleware Development
 * Form Validation
 * Full-Stack Application Development
-
----
-
-## 📸 Screenshots
-
-Add screenshots here:
-
-### Home Page
-
-![Home Page](screenshots/home.png)
-
-### Listing Details
-
-![Listing Details](screenshots/listing-details.png)
-
-### Add Listing
-
-![Add Listing](screenshots/add-listing.png)
-
-### User Authentication
-
-![Authentication](screenshots/auth.png)
 
 ---
 
@@ -371,8 +301,8 @@ This project is licensed under the MIT License.
 
 **Nilakshee Sahu**
 
-* GitHub: https://github.com/yourusername
-* LinkedIn: https://linkedin.com/in/yourprofile
+* GitHub: https://github.com/nilakshee-sahu
+* LinkedIn: https://www.linkedin.com/in/nilakshee-sahu/
 
 ---
 
