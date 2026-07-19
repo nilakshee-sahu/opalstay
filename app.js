@@ -4,7 +4,7 @@ if(process.env.NODE_ENV != "production"){
 
 const express = require('express');
 const app = express();
-const monogoose = require('mongoose');
+const mongoose = require('mongoose');
 const path = require('path');
 const methodOveride = require('method-override');
 const ejsMate = require('ejs-mate');
@@ -14,14 +14,15 @@ const flash = require("connect-flash");
 const passport = require("passport");
 const LocalStrategy = require("passport-local").Strategy;
 const User = require("./models/user.js");
+const { MongoStore } = require("connect-mongo");
 
 
 const listingRouter = require("./routes/listing.js");
 const reviewRouter = require("./routes/review.js");
 const userRouter = require("./routes/user.js");
 
-const MONGO_URL = "mongodb://127.0.0.1:27017/opalstay";
-// const dbUrl = process.env.ATLASDB_URL;
+// const MONGO_URL = "mongodb://127.0.0.1:27017/opalstay";
+const dbUrl = process.env.ATLASDB_URL;
 
 main().then(() => {
     console.log("connected to DB");
@@ -31,7 +32,7 @@ main().then(() => {
 })
 
 async function main() {
-    await monogoose.connect(MONGO_URL);
+    await mongoose.connect(dbUrl);
 }
 
 app.set("view engine", "ejs");
@@ -42,7 +43,7 @@ app.engine("ejs", ejsMate);
 app.use(express.static(path.join(__dirname, "public")));
 
 const store = MongoStore.create({
-    mongoUrl: MONGO_URL,
+    mongoUrl: dbUrl,
     crypto: {
         secret: process.env.SECRET,
     },
@@ -50,6 +51,7 @@ const store = MongoStore.create({
 });
 
 const sessionOptions = {
+    store,
     secret: process.env.SECRET,
     resave: false,
     saveUninitialized: true,
